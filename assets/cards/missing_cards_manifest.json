@@ -1,0 +1,26 @@
+{
+  "cards": [
+    { "id": "goldshire_footman", "name": "Goldshire Footman", "filename": "Goldshire_Footman.png", "art_id": "CS1_042", "source": "official" },
+    { "id": "argent_squire", "name": "Argent Squire", "filename": "Argent_Squire.png", "art_id": "EX1_008", "source": "official" },
+    { "id": "stonetusk_boar", "name": "Stonetusk Boar", "filename": "Stonetusk_Boar.png", "art_id": "CS2_171", "source": "official" },
+    { "id": "novice_engineer", "name": "Novice Engineer", "filename": "Novice_Engineer.png", "art_id": "EX1_015", "source": "official" },
+    { "id": "kobold_geomancer", "name": "Kobold Geomancer", "filename": "Kobold_Geomancer.png", "art_id": "CS2_142", "source": "official" },
+    { "id": "mirror_image_token", "name": "Mirror Image", "filename": "Mirror_Image.png", "art_id": "EX1_277", "source": "proxy", "note": "Disabled for now: current Mirror Image asset resolves to Arcane Missiles art." },
+    { "id": "loot_hoarder", "name": "Loot Hoarder", "filename": "Loot_Hoarder.png", "art_id": "EX1_096", "source": "official" },
+    { "id": "bomb_lobber", "name": "Bomb Lobber", "filename": "Bomb_Lobber.png", "art_id": "GVG_110", "source": "official" },
+    { "id": "gnomish_inventor", "name": "Gnomish Inventor", "filename": "Gnomish_Inventor.png", "art_id": "CS2_147", "source": "official" },
+    { "id": "water_elemental", "name": "Water Elemental", "filename": "Water_Elemental.png", "art_id": "CS2_033", "source": "official" },
+    { "id": "windfury_harpy", "name": "Windfury Harpy", "filename": "Windfury_Harpy.png", "art_id": "CS2_022", "source": "official" },
+    { "id": "armorsmith_veteran", "name": "Armorsmith Veteran", "filename": "Armorsmith_Veteran.png", "art_id": "EX1_402", "source": "proxy", "note": "Custom card; Armorsmith art is the closest proxy." },
+    { "id": "acidic_swamp_ooze", "name": "Acidic Swamp Ooze", "filename": "Acidic_Swamp_Ooze.png", "art_id": "EX1_066", "source": "official" },
+    { "id": "mirror_image", "name": "Mirror Image", "filename": "Mirror_Image.png", "art_id": "EX1_277", "source": "proxy", "note": "Disabled for now: current Mirror Image asset resolves to Arcane Missiles art." },
+    { "id": "arcane_intellect", "name": "Arcane Intellect", "filename": "Arcane_Intellect.png", "art_id": "CS2_023", "source": "official" },
+    { "id": "frostbolt", "name": "Frostbolt", "filename": "Frostbolt.png", "art_id": "CS2_024", "source": "official" },
+    { "id": "fireball", "name": "Fireball", "filename": "Fireball.png", "art_id": "CS2_029", "source": "official" },
+    { "id": "arcane_explosion", "name": "Arcane Explosion", "filename": "Arcane_Explosion.png", "art_id": "CS2_025", "source": "official" },
+    { "id": "whirlwind", "name": "Whirlwind", "filename": "Whirlwind.png", "art_id": "EX1_400", "source": "official" },
+    { "id": "shield_block", "name": "Shield Block", "filename": "Shield_Block.png", "art_id": "EX1_606", "source": "official" },
+    { "id": "fiery_war_axe", "name": "Fiery War Axe", "filename": "Fiery_War_Axe.png", "art_id": "CS2_106", "source": "official" },
+    { "id": "arcanite_reaper", "name": "Arcanite Reaper", "filename": "Arcanite_Reaper.png", "art_id": "EX1_398", "source": "official" }
+  ]
+}

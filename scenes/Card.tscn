@@ -1,0 +1,700 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/Card.gd" id="1_1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6, 0.6, 0.6, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Card" type="Panel"]
+custom_minimum_size = Vector2(136, 190)
+offset_right = 136.0
+offset_bottom = 190.0
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+script = ExtResource("1_1")
+
+[node name="CardBackground" type="TextureRect" parent="."]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArtAttackGem" type="Panel" parent="."]
+visible = false
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -42.0
+offset_right = 36.0
+offset_bottom = -2.0
+grow_vertical = 0
+
+[node name="ArtAttackLabel" type="Label" parent="ArtAttackGem"]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArtHealthGem" type="Panel" parent="."]
+visible = false
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_top = -42.0
+offset_right = 4.0
+offset_bottom = -2.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ArtHealthLabel" type="Label" parent="ArtHealthGem"]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.28, 0.28, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackArt" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FallbackCostPlate" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 38.0
+offset_bottom = 38.0
+
+[node name="FallbackCostGlow" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 42.0
+offset_bottom = 42.0
+color = Color(0.6, 0.8, 1, 0.16)
+
+[node name="FallbackClassGem" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 2
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -36.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 36.0
+grow_horizontal = 0
+
+[node name="FallbackClassGlow" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 2
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 40.0
+grow_horizontal = 0
+color = Color(1, 0.9, 0.7, 0.14)
+
+[node name="FallbackClassRune" type="Label" parent="FallbackArt/FallbackClassGem"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "法"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackFrame" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FallbackInnerGlow" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.04)
+
+[node name="FallbackVignette" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.08)
+
+[node name="FallbackReadyOverlay" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45, 1, 0.45, 0)
+
+[node name="FallbackFrozenOverlay" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.62, 0.88, 1, 0)
+
+[node name="FallbackDamageOverlay" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.22, 0.22, 0)
+
+[node name="FallbackShieldOverlay" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.95, 0.55, 0)
+
+[node name="FallbackWindfuryOverlay" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.72, 1, 0.82, 0)
+
+[node name="FallbackRarePipLeft" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 48.0
+offset_right = 14.0
+offset_bottom = 58.0
+
+[node name="FallbackRarePipRight" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -14.0
+offset_top = 48.0
+offset_right = -4.0
+offset_bottom = 58.0
+grow_horizontal = 0
+
+[node name="FallbackAccentBar" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 20.0
+grow_horizontal = 2
+
+[node name="FallbackPattern" type="ColorRect" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 26.0
+offset_right = -14.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.06)
+
+[node name="FallbackSigil" type="Label" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -26.0
+offset_right = 28.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "*"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackSigilEcho" type="Label" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackCornerBadge" type="Panel" parent="FallbackArt"]
+custom_minimum_size = Vector2(34, 18)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -42.0
+offset_top = 26.0
+offset_right = -8.0
+offset_bottom = 44.0
+grow_horizontal = 0
+
+[node name="FallbackCornerLabel" type="Label" parent="FallbackArt/FallbackCornerBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 9
+text = "随从"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackOverlay" type="MarginContainer" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="FallbackVBox" type="VBoxContainer" parent="FallbackArt/FallbackOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="FallbackSchool" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "法术"
+horizontal_alignment = 1
+
+[node name="FallbackSchoolBadge" type="Panel" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+custom_minimum_size = Vector2(58, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="FallbackSchoolRing" type="ColorRect" parent="FallbackArt/FallbackOverlay/FallbackVBox/FallbackSchoolBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.05)
+
+[node name="FallbackSchoolRune" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox/FallbackSchoolBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "奥术"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackSpacerTop" type="Control" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FallbackTitle" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "卡牌名称"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FallbackTitleOrnamentLeft" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "*"
+horizontal_alignment = 0
+
+[node name="FallbackTitleOrnamentRight" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "*"
+horizontal_alignment = 2
+
+[node name="FallbackSubtitle" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "中立随从"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FallbackTextPlate" type="Panel" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+
+[node name="FallbackDescription" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox/FallbackTextPlate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "造成伤害。"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FallbackSpacerBottom" type="Control" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FallbackKeywords" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FallbackKeywordPlate" type="Panel" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="FallbackKeywordRow" type="HBoxContainer" parent="FallbackArt/FallbackOverlay/FallbackVBox/FallbackKeywordPlate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 3
+
+[node name="FallbackKeywordBadge1" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox/FallbackKeywordPlate/FallbackKeywordRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 9
+text = "嘲讽"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackKeywordBadge2" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox/FallbackKeywordPlate/FallbackKeywordRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 9
+text = "冻结"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackKeywordBadge3" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox/FallbackKeywordPlate/FallbackKeywordRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 9
+text = "群伤"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackFooter" type="Label" parent="FallbackArt/FallbackOverlay/FallbackVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = ""
+horizontal_alignment = 1
+
+[node name="FallbackTypePlate" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -24.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="FallbackAttackGem" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -28.0
+offset_right = 32.0
+offset_bottom = -2.0
+grow_vertical = 0
+
+[node name="FallbackAttackIcon" type="Label" parent="FallbackArt/FallbackAttackGem"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 14.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 8
+text = "攻"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackAttackValue" type="Label" parent="FallbackArt/FallbackAttackGem"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackHealthGem" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -28.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="FallbackHealthIcon" type="Label" parent="FallbackArt/FallbackHealthGem"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 14.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 8
+text = "血"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackHealthValue" type="Label" parent="FallbackArt/FallbackHealthGem"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackSpellGem" type="Panel" parent="FallbackArt"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -30.0
+offset_right = -40.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="FallbackSpellIcon" type="Label" parent="FallbackArt/FallbackSpellGem"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 15.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 8
+text = "法"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackSpellValue" type="Label" parent="FallbackArt/FallbackSpellGem"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 13
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FallbackTypeLabel" type="Label" parent="FallbackArt/FallbackTypePlate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "随从"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CostLabel" type="Label" parent="MarginContainer/VBoxContainer/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.6, 1, 1)
+text = "1"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RarityLabel" type="Label" parent="MarginContainer/VBoxContainer/TopRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = ""
+horizontal_alignment = 2
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "卡牌名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="KeywordLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = ""
+horizontal_alignment = 1
+
+[node name="BottomRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AttackLabel" type="Label" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+text = "1"
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer/BottomRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.2, 1)
+text = "1"

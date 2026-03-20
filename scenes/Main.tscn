@@ -1,0 +1,703 @@
+[gd_scene load_steps=4 format=3 ]
+
+[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_cdefg"]
+[ext_resource type="PackedScene" path="res://scenes/DropZone.tscn" id="2_defgh"]
+[ext_resource type="Script" path="res://scripts/EnemyHero.gd" id="3_enemy_hero"]
+[ext_resource type="Script" path="res://scripts/PlayerHero.gd" id="4_player_hero"]
+[ext_resource type="Script" path="res://scripts/UIController.gd" id="5_ui_controller"]
+[ext_resource type="Texture2D" path="res://assets/board.jpg" id="6_board_texture"]
+[ext_resource type="Texture2D" path="res://assets/mana_crystal.jpg" id="7_mana_crystal"]
+[ext_resource type="Texture2D" path="res://assets/card_deck.jpg" id="8_card_deck"]
+[ext_resource type="Script" path="res://scripts/OpeningIntro.gd" id="9_opening_intro"]
+[ext_resource type="Script" path="res://scripts/FanHand.gd" id="10_fan_hand"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mana"]
+blend_mode = 1
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("1_cdefg")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_board_texture")
+expand_mode = 1
+stretch_mode = 6
+
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="EnemyHand" type="PanelContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 92)
+clip_contents = false
+layout_mode = 2
+z_index = 10
+
+[node name="MarginContainer" type="MarginContainer" parent="MainLayout/EnemyHand"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainLayout/EnemyHand/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = -64
+script = ExtResource("10_fan_hand")
+
+[node name="EnemyHandLabel" type="Label" parent="MainLayout/EnemyHand"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 2.0
+offset_bottom = 20.0
+grow_horizontal = 2
+text = "敌方手牌"
+horizontal_alignment = 1
+
+[node name="EnemyHeroArea" type="CenterContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="EnemyHero" type="Control" parent="MainLayout/EnemyHeroArea"]
+custom_minimum_size = Vector2(156, 156)
+layout_mode = 2
+script = ExtResource("3_enemy_hero")
+
+[node name="Portrait" type="Panel" parent="MainLayout/EnemyHeroArea/EnemyHero"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="MainLayout/EnemyHeroArea/EnemyHero"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -20.0
+offset_bottom = 14.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "加尔鲁什"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HPBadge" type="Panel" parent="MainLayout/EnemyHeroArea/EnemyHero"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HPLabel" type="Label" parent="MainLayout/EnemyHeroArea/EnemyHero/HPBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroPowerBtn" type="TextureButton" parent="MainLayout/EnemyHeroArea/EnemyHero"]
+layout_mode = 0
+offset_left = -102.0
+offset_top = 40.0
+offset_right = -10.0
+offset_bottom = 132.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="CostBadge" type="Panel" parent="MainLayout/EnemyHeroArea/EnemyHero/HeroPowerBtn"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="CostLabel" type="Label" parent="MainLayout/EnemyHeroArea/EnemyHero/HeroPowerBtn/CostBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyBoard" type="PanelContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 182)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MainLayout/EnemyBoard"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainLayout/EnemyBoard/MarginContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Spacer" type="Control" parent="MainLayout"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_vertical = 1
+
+[node name="PlayerBoard" parent="MainLayout" instance=ExtResource("2_defgh")]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+board_margin_top = 8
+board_margin_bottom = 100
+board_separation = 6
+
+[editable path="MainLayout/PlayerBoard"]
+
+[node name="PlayerHeroArea" type="CenterContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="PlayerHero" type="Control" parent="MainLayout/PlayerHeroArea"]
+custom_minimum_size = Vector2(168, 168)
+layout_mode = 2
+script = ExtResource("4_player_hero")
+
+[node name="Portrait" type="Panel" parent="MainLayout/PlayerHeroArea/PlayerHero"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="MainLayout/PlayerHeroArea/PlayerHero"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -20.0
+offset_bottom = 14.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "吉安娜"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HPBadge" type="Panel" parent="MainLayout/PlayerHeroArea/PlayerHero"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HPLabel" type="Label" parent="MainLayout/PlayerHeroArea/PlayerHero/HPBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroPowerBtn" type="TextureButton" parent="MainLayout/PlayerHeroArea/PlayerHero"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 42.0
+offset_right = 274.0
+offset_bottom = 138.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="CostBadge" type="Panel" parent="MainLayout/PlayerHeroArea/PlayerHero/HeroPowerBtn"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="CostLabel" type="Label" parent="MainLayout/PlayerHeroArea/PlayerHero/HeroPowerBtn/CostBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerHand" type="PanelContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 96)
+clip_contents = false
+layout_mode = 2
+z_index = 10
+
+[node name="MarginContainer" type="MarginContainer" parent="MainLayout/PlayerHand"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainLayout/PlayerHand/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = -72
+script = ExtResource("10_fan_hand")
+anchor_to_bottom = true
+bottom_inset = 18.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="EnemyUI" type="VBoxContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 120.0
+grow_horizontal = 0
+alignment = 2
+
+[node name="ManaTray" type="PanelContainer" parent="UI/EnemyUI"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="ManaVBox" type="VBoxContainer" parent="UI/EnemyUI/ManaTray"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ManaContainer" type="HBoxContainer" parent="UI/EnemyUI/ManaTray/ManaVBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="ManaLabel" type="Label" parent="UI/EnemyUI/ManaTray/ManaVBox/ManaContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "法力值：1 / 1"
+horizontal_alignment = 2
+
+[node name="SpentLabel" type="Label" parent="UI/EnemyUI/ManaTray/ManaVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "已用：0"
+horizontal_alignment = 2
+
+[node name="PlayerUI" type="VBoxContainer" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -100.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+
+[node name="ManaTray" type="PanelContainer" parent="UI/PlayerUI"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="ManaVBox" type="VBoxContainer" parent="UI/PlayerUI/ManaTray"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ManaContainer" type="HBoxContainer" parent="UI/PlayerUI/ManaTray/ManaVBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="ManaLabel" type="Label" parent="UI/PlayerUI/ManaTray/ManaVBox/ManaContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "法力值：1 / 1"
+horizontal_alignment = 2
+
+[node name="SpentLabel" type="Label" parent="UI/PlayerUI/ManaTray/ManaVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "已用：0"
+horizontal_alignment = 2
+
+
+[node name="Deck" type="TextureRect" parent="UI/PlayerUI"]
+custom_minimum_size = Vector2(80, 110)
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("8_card_deck")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DeckLabel" type="Label" parent="UI/PlayerUI/Deck"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UIController" type="Node" parent="UI"]
+script = ExtResource("5_ui_controller")
+
+[node name="OpeningIntro" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_opening_intro")
+
+[node name="EndTurnButton" type="Button" parent="UI/PlayerUI"]
+custom_minimum_size = Vector2(120, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "结束回合"
+
+[node name="TurnLabel" type="Label" parent="UI/PlayerUI"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "你的回合"
+horizontal_alignment = 1
+
+[node name="EventBanner" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -60.0
+offset_right = 220.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BannerLabel" type="Label" parent="UI/EventBanner"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "你的回合"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeckIdentityPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -278.0
+offset_top = 18.0
+offset_right = -28.0
+offset_bottom = 156.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/DeckIdentityPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DeckIdentityPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="IdentityTitle" type="Label" parent="UI/DeckIdentityPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "挑战关卡"
+
+[node name="ChallengeSelector" type="OptionButton" parent="UI/DeckIdentityPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="PlayerIdentityLabel" type="Label" parent="UI/DeckIdentityPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+autowrap_mode = 3
+text = "挑战标题"
+
+[node name="EnemyIdentityLabel" type="Label" parent="UI/DeckIdentityPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+autowrap_mode = 3
+text = "目标与提示"
+
+[node name="ChallengeActionButton" type="Button" parent="UI/DeckIdentityPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "重新挑战"
+
+[node name="LethalPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 18.0
+offset_right = 220.0
+offset_bottom = 68.0
+grow_horizontal = 2
+
+[node name="LethalLabel" type="Label" parent="UI/LethalPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "斩杀判断"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyIntentPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 74.0
+offset_right = 220.0
+offset_bottom = 122.0
+grow_horizontal = 2
+
+[node name="EnemyIntentLabel" type="Label" parent="UI/EnemyIntentPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "敌方意图"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DamageReplayPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 7
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -268.0
+offset_top = -28.0
+offset_right = -24.0
+offset_bottom = 28.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="DamageReplayLabel" type="Label" parent="UI/DamageReplayPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "最近伤害：无"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HistoryPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 1
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 236.0
+offset_bottom = 184.0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/HistoryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HistoryPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="HistoryTitle" type="Label" parent="UI/HistoryPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "历史记录"
+
+[node name="HistoryLog" type="RichTextLabel" parent="UI/HistoryPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 120)
+layout_mode = 2
+bbcode_enabled = true
+scroll_following = true
+fit_content = false
+
+[node name="GraveyardPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 9
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -108.0
+offset_right = 176.0
+offset_bottom = -16.0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/GraveyardPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GraveyardPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="GraveyardTitle" type="Label" parent="UI/GraveyardPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "墓地"
+
+[node name="PlayerGraveyardLabel" type="Label" parent="UI/GraveyardPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "我方：0"
+
+[node name="EnemyGraveyardLabel" type="Label" parent="UI/GraveyardPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "敌方：0"
+
+[node name="GameOverOverlay" type="CanvasLayer" parent="UI"]
+visible = false
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="UI/GameOverOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="UI/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+text = "对局结束"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 48
+text = "胜利！"
+horizontal_alignment = 1
+
+[node name="ActionRow" type="HBoxContainer" parent="UI/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="RetryButton" type="Button" parent="UI/GameOverOverlay/VBoxContainer/ActionRow"]
+custom_minimum_size = Vector2(180, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "重新开始"
+
+[node name="NextButton" type="Button" parent="UI/GameOverOverlay/VBoxContainer/ActionRow"]
+custom_minimum_size = Vector2(180, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "下一关"
+
+[connection signal="pressed" from="UI/PlayerUI/EndTurnButton" to="GameManager" method="_on_end_turn_pressed"]
